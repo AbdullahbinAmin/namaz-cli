@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Error in a Quran translation
+    url: https://quranenc.com/en/home
+    about: Translations come from QuranEnc.com. Please report errors in the text to them.
+  - name: Security vulnerability
+    url: https://github.com/AbdullahbinAmin/namaz-cli/security/advisories/new
+    about: Please report vulnerabilities privately.

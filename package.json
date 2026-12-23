@@ -1,38 +1,76 @@
 {
   "name": "namaz-cli",
   "version": "1.0.0",
-  "description": "Islamic prayer times CLI - Hanafi & Shafi methods",
-  "main": "index.js",
-  "bin": {
-    "namaz": "dist/index.js"
-  },
-  "scripts": {
-    "build": "tsup src/index.ts",
-    "dev": "npx ts-node src/index.ts"
-  },
+  "description": "Islamic prayer times in your terminal: offline calculation, international methods, Hanafi and Shafi Asr, and optional Urdu Quran translations from QuranEnc.com.",
   "keywords": [
     "namaz",
+    "salah",
     "prayer",
+    "prayer-times",
     "islam",
+    "islamic",
+    "muslim",
     "hanafi",
     "shafi",
-    "cli"
+    "quran",
+    "quranenc",
+    "urdu",
+    "cli",
+    "terminal"
   ],
-  "author": "Abdullah bin Amin",
+  "homepage": "https://github.com/AbdullahbinAmin/namaz-cli#readme",
+  "bugs": {
+    "url": "https://github.com/AbdullahbinAmin/namaz-cli/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AbdullahbinAmin/namaz-cli.git"
+  },
   "license": "MIT",
-  "type": "commonjs",
+  "author": "Abdullah bin Amin",
+  "type": "module",
+  "bin": {
+    "namaz-cli": "dist/index.js",
+    "namaz": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "npm run --silent build && node dist/index.js",
+    "build": "node scripts/build.mjs",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --project unit --project integration",
+    "test:unit": "vitest run --project unit",
+    "test:integration": "vitest run --project integration",
+    "test:coverage": "vitest run --project unit --project integration --coverage",
+    "test:e2e": "npm run build && vitest run --project e2e",
+    "test:package": "npm run build && node scripts/smoke-package.mjs",
+    "test:live": "npm run build && node scripts/smoke-live.mjs",
+    "check": "npm run typecheck && npm run lint && npm run format:check && npm run test:coverage && npm run test:e2e",
+    "prepack": "npm run build"
+  },
   "dependencies": {
-    "boxen": "^8.0.1",
-    "chalk": "^5.6.2",
-    "commander": "^14.0.3",
-    "conf": "^15.1.0",
-    "gradient-string": "^3.0.0",
-    "ora": "^9.3.0"
+    "@photostructure/tz-lookup": "^11.8.0",
+    "adhan": "^4.4.6",
+    "commander": "^15.1.0"
   },
   "devDependencies": {
-    "@types/boxen": "^2.1.0",
-    "@types/node": "^25.3.0",
-    "tsup": "^8.5.1",
-    "typescript": "^5.9.3"
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^22.20.8",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^10.17.0",
+    "prettier": "^3.10.3",
+    "typescript": "~6.0",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^5.1.2"
   }
 }
