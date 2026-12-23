@@ -4,6 +4,8 @@ This project follows [Semantic Versioning](https://semver.org) and the [Keep a C
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-24
+
 ### Added
 
 - `prayer`, `today`, `tomorrow` and `next` commands. Running `namaz-cli` alone shows today's times.
