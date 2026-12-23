@@ -2,8 +2,11 @@
 // Compares what the CLI prints with an independent request. Nothing is saved.
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
+import { setDefaultAutoSelectFamilyAttemptTimeout } from 'node:net';
 import path from 'node:path';
 import { promisify } from 'node:util';
+
+setDefaultAutoSelectFamilyAttemptTimeout(2_000); // the same as in src/index.ts
 
 const entry = path.resolve(import.meta.dirname, '..', 'dist', 'index.js');
 const api = 'https://quranenc.com/api/v1';
