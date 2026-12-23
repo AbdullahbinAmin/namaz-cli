@@ -1,0 +1,31 @@
+name: Bug report
+description: Something does not work as documented
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Include the command, its output, and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: debug
+    attributes:
+      label: Debug output
+      description: Run the command again with --debug. Remove anything you consider private.
+      render: text
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: namaz-cli version, Node.js version, operating system, terminal
+    validations:
+      required: true
+  - type: textarea
+    id: times
+    attributes:
+      label: For incorrect prayer times
+      description: >-
+        Give the city or approximate coordinates, date, method and madhab, the times you expected,
+        and the published timetable they come from.
