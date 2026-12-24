@@ -23,7 +23,7 @@ export type TranslatorId = keyof typeof TRANSLATORS;
 
 export const TRANSLATOR_IDS = Object.keys(TRANSLATORS) as TranslatorId[];
 
-export const DEFAULT_TRANSLATOR: TranslatorId = 'junagarhi';
+export const DEFAULT_TRANSLATOR: TranslatorId = 'luqman';
 
 /** Number of verses in each surah (index 0 is surah 1), 6236 in total. */
 export const VERSE_COUNTS: readonly number[] = [

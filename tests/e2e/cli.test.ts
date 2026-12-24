@@ -47,7 +47,9 @@ describe('built CLI', () => {
     const { status, stdout } = namaz(['quran', '2:255'], { MOCK_FETCH: 'online' });
     expect(status).toBe(0);
     expect(stdout).toContain('آزمائشی متن');
-    expect(stdout).toContain('Muhammad Junagarhi, version 9.8.7. Text taken from QuranEnc.com');
+    expect(stdout).toContain(
+      'Dr. Muhammad Luqman As-Salafi, version 9.8.7. Text taken from QuranEnc.com',
+    );
   });
 
   it.each([
