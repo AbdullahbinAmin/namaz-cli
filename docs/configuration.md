@@ -19,7 +19,7 @@ Values are taken from the first place that has one:
 | `high-latitude` | `--high-latitude` | `NAMAZ_HIGH_LATITUDE` | `angle`           |
 | `format`        | `--format`        | `NAMAZ_FORMAT`        | `12h`             |
 | `language`      | `--lang`          | `NAMAZ_LANG`          | `en`              |
-| `translator`    | `--translator`    | `NAMAZ_TRANSLATOR`    | `junagarhi`       |
+| `translator`    | `--translator`    | `NAMAZ_TRANSLATOR`    | `luqman`          |
 
 The `hanafi` and `shafi` commands always use their own madhab. `shafi` uses the ISNA method when no method is set anywhere.
 

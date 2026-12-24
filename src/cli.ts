@@ -15,7 +15,7 @@ Examples:
   $ namaz-cli --city London --country UK
   $ namaz-cli next --latitude 31.5204 --longitude 74.3587
   $ namaz-cli --date 2026-12-25 --format 24h --json
-  $ namaz-cli quran 2:255 --translator luqman --footnotes
+  $ namaz-cli quran 2:255 --translator junagarhi --footnotes
   $ namaz-cli config set city Lahore
 
 Without a location, your approximate position is looked up from your IP address (geojs.io).
@@ -57,7 +57,7 @@ function addQuranCommand(program: Command, launch: Launch): void {
     .command('quran')
     .description('Show a verse with its Urdu translation from QuranEnc.com (needs internet)')
     .argument('[reference...]', 'surah and ayah, for example 2:255 or 2 255')
-    .option('--translator <name>', 'junagarhi (default) or luqman')
+    .option('--translator <name>', 'luqman (default) or junagarhi')
     .option('--translators', 'list the available translators')
     .option('--footnotes', "show the translation's footnotes")
     .showHelpAfterError('Examples: namaz-cli quran 2:255, namaz-cli quran 2 255');

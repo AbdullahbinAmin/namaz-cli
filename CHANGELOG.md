@@ -13,7 +13,7 @@ This project follows [Semantic Versioning](https://semver.org) and the [Keep a C
 - Location by `--city` and `--country`, or `--latitude` and `--longitude`, with 100 cities built in for offline use.
 - Twelve calculation methods (`--method`), with Asr (`--madhab`) and the high-latitude rule (`--high-latitude`) chosen separately.
 - `--date`, `--timezone`, `--format`, `--json`, `--no-color`, `--debug` and `--version`.
-- `quran` command: Urdu translations by Muhammad Junagarhi and Dr. Muhammad Luqman As-Salafi, fetched live from QuranEnc.com.
+- `quran` command: Urdu translations by Dr. Muhammad Luqman As-Salafi (default) and Muhammad Junagarhi, fetched live from QuranEnc.com.
 - English and Urdu interface (`--lang`).
 - Saved preferences (`config`) and `NAMAZ_*` environment variables.
 - A `namaz-cli` executable next to the existing `namaz`.

@@ -4,10 +4,10 @@
 
 ## Translations
 
-| Name        | QuranEnc key     | Translator                    |
-| ----------- | ---------------- | ----------------------------- |
-| `junagarhi` | `urdu_junagarhi` | Muhammad Junagarhi            |
-| `luqman`    | `urdu_luqman`    | Dr. Muhammad Luqman As-Salafi |
+| Name        | QuranEnc key     | Translator                              |
+| ----------- | ---------------- | --------------------------------------- |
+| `junagarhi` | `urdu_junagarhi` | Muhammad Junagarhi                      |
+| `luqman`    | `urdu_luqman`    | Dr. Muhammad Luqman As-Salafi (default) |
 
 ## How it works
 

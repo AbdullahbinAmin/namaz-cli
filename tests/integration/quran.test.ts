@@ -11,7 +11,7 @@ describe('quran command', () => {
     expect(code).toBe(0);
     expect(stdout).toContain('Surah 2 • Ayah 255');
     expect(paths(requests)).toEqual([
-      '/api/v1/translation/aya/urdu_junagarhi/2/255',
+      '/api/v1/translation/aya/urdu_luqman/2/255',
       '/api/v1/translations/updates',
     ]);
   });
@@ -23,16 +23,16 @@ describe('quran command', () => {
     expect(stdout).toContain(`\n${translation}\n`);
     expect(stdout).toContain(`\n${footnotes}\n`);
     expect(
-      stdout.endsWith('\nMuhammad Junagarhi, version 9.8.7. Text taken from QuranEnc.com\n'),
+      stdout.endsWith(
+        '\nDr. Muhammad Luqman As-Salafi, version 6.5.4. Text taken from QuranEnc.com\n',
+      ),
     ).toBe(true);
   });
 
-  it('uses the second translator with its own version', async () => {
-    const { stdout, requests } = await cli('quran 112:1 --translator luqman', online);
-    expect(paths(requests)[0]).toContain('urdu_luqman');
-    expect(stdout).toContain(
-      'Dr. Muhammad Luqman As-Salafi, version 6.5.4. Text taken from QuranEnc.com',
-    );
+  it('uses another translator with its own version', async () => {
+    const { stdout, requests } = await cli('quran 112:1 --translator junagarhi', online);
+    expect(paths(requests)[0]).toContain('urdu_junagarhi');
+    expect(stdout).toContain('Muhammad Junagarhi, version 9.8.7. Text taken from QuranEnc.com');
   });
 
   it('shows footnotes only on request, and mentions them on a terminal', async () => {
@@ -59,10 +59,10 @@ describe('quran command', () => {
       hasFootnotes: true,
       footnotes: PLACEHOLDER.footnotes,
       language: 'ur',
-      translator: { id: 'junagarhi', key: 'urdu_junagarhi', name: 'Muhammad Junagarhi' },
-      version: '9.8.7',
-      source: { name: 'QuranEnc.com', url: 'https://quranenc.com/en/browse/urdu_junagarhi' },
-      attribution: 'Muhammad Junagarhi, version 9.8.7. Text taken from QuranEnc.com',
+      translator: { id: 'luqman', key: 'urdu_luqman', name: 'Dr. Muhammad Luqman As-Salafi' },
+      version: '6.5.4',
+      source: { name: 'QuranEnc.com', url: 'https://quranenc.com/en/browse/urdu_luqman' },
+      attribution: 'Dr. Muhammad Luqman As-Salafi, version 6.5.4. Text taken from QuranEnc.com',
     });
     const short = await cli('quran 1:1 --json', online);
     expect(JSON.parse(short.stdout)).not.toHaveProperty('footnotes');
@@ -78,15 +78,16 @@ describe('quran command', () => {
       expect(stderr).toContain('could not be verified');
       expect(JSON.parse(stdout)).toMatchObject({
         version: null,
-        attribution: 'Muhammad Junagarhi, version not verified. Text taken from QuranEnc.com',
+        attribution:
+          'Dr. Muhammad Luqman As-Salafi, version not verified. Text taken from QuranEnc.com',
       });
     },
   );
 
   it('lists translators without a request', async () => {
     const { stdout, requests } = await cli('quran --translators');
-    expect(stdout).toContain('junagarhi (default)');
-    expect(stdout).toContain('Dr. Muhammad Luqman As-Salafi');
+    expect(stdout).toContain('luqman (default)');
+    expect(stdout).toContain('Muhammad Junagarhi');
     expect(requests).toHaveLength(0);
     const list = JSON.parse((await cli('quran --translators --json')).stdout) as object;
     expect(list).toHaveProperty('translators.length', 2);
@@ -94,13 +95,13 @@ describe('quran command', () => {
 
   it('does not change translator with the interface language', async () => {
     const { requests, stdout } = await cli('quran 1:1 --lang ur', online);
-    expect(paths(requests)[0]).toContain('urdu_junagarhi');
+    expect(paths(requests)[0]).toContain('urdu_luqman');
     expect(stdout).toContain('Text taken from QuranEnc.com');
     const saved = await cli('quran 1:1 --lang ur', {
       ...online,
-      env: { NAMAZ_TRANSLATOR: 'luqman' },
+      env: { NAMAZ_TRANSLATOR: 'junagarhi' },
     });
-    expect(paths(saved.requests)[0]).toContain('urdu_luqman');
+    expect(paths(saved.requests)[0]).toContain('urdu_junagarhi');
   });
 
   it.each([
@@ -140,7 +141,7 @@ describe('quran command', () => {
     const { code, stdout, stderr, requests } = await cli('quran 1:1', { fetch });
     expect(stderr).toContain(message);
     expect([code, stdout]).toEqual([exit, '']);
-    expect(requests.some((url) => url.href.includes('luqman'))).toBe(false);
+    expect(requests.some((url) => url.href.includes('junagarhi'))).toBe(false);
   });
 
   it('reports a timeout', async () => {

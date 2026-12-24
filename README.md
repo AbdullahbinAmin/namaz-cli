@@ -182,8 +182,8 @@ Times are always shown in the timezone of the location, not of your computer, an
 
 ```bash
 namaz-cli quran 2:255
-namaz-cli quran 2 255 --translator luqman
-namaz-cli quran 1:1 --footnotes
+namaz-cli quran 2 255 --translator junagarhi
+namaz-cli quran 1:1 --translator junagarhi --footnotes
 ```
 
 ```text
@@ -197,13 +197,13 @@ Urdu Translation
 
 [Urdu translation from QuranEnc.com]
 
-Muhammad Junagarhi, version 1.1.3. Text taken from QuranEnc.com
+Dr. Muhammad Luqman As-Salafi, version 1.0.0. Text taken from QuranEnc.com
 ```
 
-| `--translator` | Translator                    | Source                                                    |
-| -------------- | ----------------------------- | --------------------------------------------------------- |
-| `junagarhi`    | Muhammad Junagarhi (default)  | [QuranEnc](https://quranenc.com/en/browse/urdu_junagarhi) |
-| `luqman`       | Dr. Muhammad Luqman As-Salafi | [QuranEnc](https://quranenc.com/en/browse/urdu_luqman)    |
+| `--translator` | Translator                              | Source                                                    |
+| -------------- | --------------------------------------- | --------------------------------------------------------- |
+| `junagarhi`    | Muhammad Junagarhi                      | [QuranEnc](https://quranenc.com/en/browse/urdu_junagarhi) |
+| `luqman`       | Dr. Muhammad Luqman As-Salafi (default) | [QuranEnc](https://quranenc.com/en/browse/urdu_luqman)    |
 
 The text is fetched from the QuranEnc API each time and shown exactly as received. It is never edited, saved, or included in this package. The version is also looked up each time; if that fails, the source line says it is not verified. This feature is free and always will be.
 
